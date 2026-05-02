@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate - Ummeed The Hope Special School</title>
+  <meta name="description" content="Support a child's education today. Your donation provides therapy, learning, and hope." />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Styles -->
+  <link href="css/home-bootstrap.css" rel="stylesheet" />
+
+  <style>
+    /* Donate Page Specific Styles */
+    .donate-hero {
+      background: linear-gradient(135deg, #FFF9F8 0%, #FFF3EE 100%);
+      padding: 140px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .impact-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(37,34,114,0.06);
+      border: 1px solid rgba(37,34,114,0.03);
+      height: 100%;
+      transition: transform 0.3s ease;
+    }
+    .impact-card:hover {
+      transform: translateY(-8px);
+    }
+    .impact-amt {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--primary-red);
+      margin-bottom: 10px;
+    }
+    
+    /* Amount Selection Radio Buttons */
+    .amount-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .amount-btn {
+      flex: 1 1 calc(50% - 15px);
+      min-width: 120px;
+    }
+    .btn-check:checked + .btn-outline-donate {
+      background: var(--gradient-donate);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(214, 124, 43, 0.3);
+    }
+    .btn-outline-donate {
+      background: white;
+      color: var(--charcoal);
+      border: 2px solid rgba(37,34,114,0.1);
+      padding: 15px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    .btn-outline-donate:hover {
+      border-color: var(--orange-accent);
+      color: var(--orange-accent);
+    }
+
+    /* Form Inputs */
+    .form-control-custom {
+      background: var(--bg-soft);
+      border: 2px solid transparent;
+      padding: 15px 20px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      transition: all 0.3s ease;
+    }
+    .form-control-custom:focus {
+      background: white;
+      border-color: var(--primary-red);
+      box-shadow: 0 0 0 4px rgba(229, 36, 59, 0.1);
+      outline: none;
+    }
+    
+    /* Trust Section */
+    .trust-section {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(37,34,114,0.05);
+      border-left: 5px solid var(--green-action);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="img/logo.png" alt="Ummeed Foundation Logo" class="brand-logo"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="bi bi-list" style="font-size:1.5rem;color:var(--charcoal)"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center" id="main-nav-list">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">About Us</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">Who We Are</a></li>
+              <li><a class="dropdown-item" href="impact.html">Our Impact</a></li>
+              <li><a class="dropdown-item" href="csr.html">Partners &amp; CSR</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Our Work</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="services.html">Core Services</a></li>
+              <li><a class="dropdown-item" href="programs.html">Programs &amp; Training</a></li>
+              <li><a class="dropdown-item" href="rehab-centre.html">Rehab Centre</a></li>
+              <li><a class="dropdown-item" href="community.html">Community Outreach</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Get Involved</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="admission.html">Admissions</a></li>
+              <li><a class="dropdown-item" href="get-involved.html">Volunteer &amp; Intern</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="contact.html" style="font-weight: 600;">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link nav-cta" href="donate.html">Donate <i class="bi bi-heart-fill ms-1"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════ HERO SECTION ══════════ -->
+  <section class="donate-hero">
+    <!-- Floating background decorative elements -->
+    <div class="position-absolute" style="top: 15%; left: 5%; opacity: 0.1; font-size: 3rem;">🌟</div>
+    <div class="position-absolute" style="top: 60%; left: 10%; opacity: 0.1; font-size: 4rem;">🎈</div>
+    <div class="position-absolute" style="top: 20%; right: 5%; opacity: 0.1; font-size: 2.5rem;">🎨</div>
+    <div class="container reveal">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="section-tag mb-3" style="background: white; box-shadow: var(--shadow-sm);">Make a Difference</div>
+          <h1 class="page-header-title mb-4" style="font-size: clamp(2.5rem, 5vw, 4rem);">
+            <span class="title-part-1">Support a</span>
+            <span class="title-part-2">Child's Education</span>
+          </h1>
+          <p class="fs-5 text-muted mb-4" style="font-weight: 600; line-height: 1.6; max-width: 500px;">
+            Your generosity gives a child with special needs the therapy, education, and love they deserve. Join our family of changemakers today!
+          </p>
+          <a href="#donate-form" class="btn-hero-primary d-inline-block">Donate Now <i class="bi bi-arrow-down ms-2"></i></a>
+        </div>
+        <div class="col-lg-6 position-relative">
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&auto=format&fit=crop" alt="Smiling children" class="img-fluid rounded-4 shadow-lg" style="border: 8px solid white;" />
+          <!-- Floating Badge -->
+          <div class="position-absolute bottom-0 start-0 bg-white p-3 rounded-4 shadow-lg d-none d-md-flex align-items-center gap-3" style="transform: translate(-20%, -20%);">
+            <div class="fs-1">❤️</div>
+            <div>
+               <h4 class="mb-0" style="color:var(--primary-red); font-weight:900;">100%</h4>
+               <small class="text-muted fw-bold">Direct to Children</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ IMPACT SECTION ══════════ -->
+  <section class="py-5 bg-white">
+    <div class="container py-4">
+      <div class="text-center mb-5 reveal">
+        <h2 class="section-title">What Your Gift Can Do 🌟</h2>
+        <div class="divider mx-auto"></div>
+        <p class="text-muted fw-bold mt-3">Every contribution helps us unlock a child's true potential.</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <!-- Impact 1 -->
+        <div class="col-md-4 reveal">
+          <div class="impact-card position-relative overflow-hidden" style="border-top: 5px solid var(--primary-red);">
+            <div style="font-size: 4rem; margin-bottom: 15px;">🎒</div>
+            <div class="impact-amt">₹500</div>
+            <h4 style="font-weight: 800; color: var(--charcoal); margin-bottom: 10px;">Books &amp; Supplies</h4>
+            <p class="text-muted fw-bold mb-0">Provides vital educational materials, sensory toys, and books for one child.</p>
+          </div>
+        </div>
+        <!-- Impact 2 -->
+        <div class="col-md-4 reveal">
+          <div class="impact-card position-relative overflow-hidden" style="border-top: 5px solid var(--orange-accent);">
+            <div style="font-size: 4rem; margin-bottom: 15px;">🏫</div>
+            <div class="impact-amt" style="color: var(--orange-accent);">₹1000</div>
+            <h4 style="font-weight: 800; color: var(--charcoal); margin-bottom: 10px;">1 Month Support</h4>
+            <p class="text-muted fw-bold mb-0">Covers one full month of specialized education and basic therapies.</p>
+          </div>
+        </div>
+        <!-- Impact 3 -->
+        <div class="col-md-4 reveal">
+          <div class="impact-card position-relative overflow-hidden" style="border-top: 5px solid var(--green-action);">
+            <div style="font-size: 4rem; margin-bottom: 15px;">🌟</div>
+            <div class="impact-amt" style="color: var(--green-action);">₹5000</div>
+            <h4 style="font-weight: 800; color: var(--charcoal); margin-bottom: 10px;">Full Support</h4>
+            <p class="text-muted fw-bold mb-0">Ensures holistic care, advanced speech/physio therapy, and learning for months.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ TRANSPARENCY SECTION ══════════ -->
+  <section class="py-5" style="background: linear-gradient(180deg, #FFFFFF, var(--bg-soft));">
+    <div class="container py-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 reveal order-2 order-lg-1">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&auto=format&fit=crop" alt="Classroom" class="img-fluid rounded-4 shadow-lg" style="border: 6px solid white; transform: rotate(-2deg);" />
+        </div>
+        <div class="col-lg-7 reveal order-1 order-lg-2">
+          <div class="section-tag mb-3" style="background: white; box-shadow: var(--shadow-sm);">Transparency</div>
+          <h2 class="section-title mb-4">Where Does Your <span style="color:var(--green-action);">Money Go?</span></h2>
+          <div class="divider"></div>
+          <p class="text-muted fw-bold fs-5 mb-4 mt-4">We ensure every rupee is maximized for the children. Here is how we utilize your donations:</p>
+          
+          <div class="d-flex align-items-center mb-4 bg-white p-3 rounded-4 shadow-sm">
+            <div class="bg-light p-3 rounded-circle me-3 fs-2">📚</div>
+            <div>
+              <h5 style="color: var(--charcoal); font-weight: 800; margin-bottom: 2px;">40% — Special Education</h5>
+              <p class="text-muted small fw-bold mb-0">Funding trained educators, adaptive curriculum, and classroom supplies.</p>
+            </div>
+          </div>
+          
+          <div class="d-flex align-items-center mb-4 bg-white p-3 rounded-4 shadow-sm">
+            <div class="bg-light p-3 rounded-circle me-3 fs-2">🩺</div>
+            <div>
+              <h5 style="color: var(--charcoal); font-weight: 800; margin-bottom: 2px;">30% — Clinical Therapies</h5>
+              <p class="text-muted small fw-bold mb-0">Providing free speech, occupational, and physical therapies.</p>
+            </div>
+          </div>
+          
+          <div class="d-flex align-items-center bg-white p-3 rounded-4 shadow-sm">
+            <div class="bg-light p-3 rounded-circle me-3 fs-2">🍎</div>
+            <div>
+              <h5 style="color: var(--charcoal); font-weight: 800; margin-bottom: 2px;">30% — Nutrition &amp; Infrastructure</h5>
+              <p class="text-muted small fw-bold mb-0">Daily nutritious meals, safe transport, and school maintenance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ DONATION FORM & TRUST ══════════ -->
+  <section id="donate-form" class="py-5 mb-5" style="background: var(--bg-soft);">
+    <div class="container py-4">
+      <div class="row justify-content-center g-5">
+        
+        <!-- Left Column: Trust & Info -->
+        <div class="col-lg-5 reveal">
+          <h2 class="section-title mb-4">You have the power to change a life today.</h2>
+          <p class="text-muted fs-5 fw-bold mb-5">Fill out the secure form to make your contribution. It only takes 60 seconds.</p>
+          
+          <!-- Trust Box -->
+          <div class="trust-section mb-4 position-relative overflow-hidden">
+            <div class="position-absolute" style="right: -10px; top: -10px; font-size: 6rem; opacity: 0.05;">🛡️</div>
+            <h4 style="font-weight: 900; color: var(--green-action); margin-bottom: 15px;">
+              <i class="fas fa-shield-alt me-2"></i> 100% Safe &amp; Secure
+            </h4>
+            <p class="text-muted fw-bold mb-0">Your donation is securely processed through our encrypted 256-bit payment gateway. No card details are ever stored on our servers.</p>
+          </div>
+          
+          <div class="bg-white rounded-4 p-4 shadow-sm border position-relative" style="border-color: rgba(37,34,114,0.05) !important;">
+             <div class="d-flex align-items-center gap-3">
+               <div class="fs-1 text-success">📜</div>
+               <div>
+                 <h6 style="font-weight: 800; color: var(--charcoal); margin-bottom: 2px;">Tax Exemption Benefits</h6>
+                 <p class="mb-0 fw-bold text-muted small">Ummeed The Hope Foundation is a registered NGO. Donations are tax-exempt under <strong>Section 80G</strong> of the Income Tax Act.</p>
+               </div>
+             </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Donation Form -->
+        <div class="col-lg-6 reveal">
+          <div class="bg-white rounded-4 shadow-lg p-4 p-md-5" style="border-top: 8px solid var(--primary-red);">
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Redirecting to Payment Gateway...');">
+              
+              <!-- 3. DONATION AMOUNT SELECTION -->
+              <h4 class="mb-3" style="font-weight: 800; color: var(--charcoal);">1. Select Amount (₹)</h4>
+              <div class="amount-selector">
+                <div class="amount-btn">
+                  <input type="radio" class="btn-check" name="donateAmount" id="amt500" autocomplete="off">
+                  <label class="btn btn-outline-donate text-center" for="amt500">₹ 500</label>
+                </div>
+                <div class="amount-btn">
+                  <input type="radio" class="btn-check" name="donateAmount" id="amt1000" autocomplete="off" checked>
+                  <label class="btn btn-outline-donate text-center" for="amt1000">₹ 1,000</label>
+                </div>
+                <div class="amount-btn">
+                  <input type="radio" class="btn-check" name="donateAmount" id="amt2500" autocomplete="off">
+                  <label class="btn btn-outline-donate text-center" for="amt2500">₹ 2,500</label>
+                </div>
+                <div class="amount-btn">
+                  <input type="radio" class="btn-check" name="donateAmount" id="amt5000" autocomplete="off">
+                  <label class="btn btn-outline-donate text-center" for="amt5000">₹ 5,000</label>
+                </div>
+              </div>
+              
+              <div class="mb-4">
+                <input type="number" class="form-control form-control-custom w-100" placeholder="Or enter custom amount (₹)" min="100">
+              </div>
+
+              <hr class="my-4" style="border-color: rgba(37,34,114,0.1);">
+
+              <!-- 4. DONOR DETAILS -->
+              <h4 class="mb-3" style="font-weight: 800; color: var(--charcoal);">2. Your Details</h4>
+              <div class="mb-3">
+                <input type="text" class="form-control form-control-custom w-100" placeholder="Full Name" required>
+              </div>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <input type="email" class="form-control form-control-custom w-100" placeholder="Email Address" required>
+                </div>
+                <div class="col-md-6">
+                  <input type="tel" class="form-control form-control-custom w-100" placeholder="Phone Number" required>
+                </div>
+              </div>
+
+              <!-- 5. PAYMENT SECTION -->
+              <button type="submit" class="btn-hero-primary w-100 border-0 shadow-lg mt-3" style="padding: 1.2rem; font-size: 1.2rem; border-radius: 12px !important;">
+                Proceed to Secure Payment <i class="bi bi-lock-fill ms-2"></i>
+              </button>
+              <div class="text-center mt-3 d-flex justify-content-center gap-2 text-muted opacity-50 fs-4">
+                 <i class="fab fa-cc-visa"></i>
+                 <i class="fab fa-cc-mastercard"></i>
+                 <i class="fab fa-cc-amex"></i>
+                 <i class="fas fa-university"></i>
+              </div>
+              
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="footer-top">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="footer-brand">Ummeed The Hope<br/>Special School</div>
+            <p class="footer-tagline">A beacon of hope for children with special needs since 2011.</p>
+            <div class="social-icons mt-3">
+              <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6 col-6">
+            <div class="footer-title">Quick Links</div>
+            <ul class="footer-links">
+              <li><a href="about.html"><i class="bi bi-chevron-right"></i>About Us</a></li>
+              <li><a href="services.html"><i class="bi bi-chevron-right"></i>Our Services</a></li>
+              <li><a href="programs.html"><i class="bi bi-chevron-right"></i>Programs</a></li>
+              <li><a href="community.html"><i class="bi bi-chevron-right"></i>Community</a></li>
+              <li><a href="rehab-centre.html"><i class="bi bi-chevron-right"></i>Rehab Centre</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-6 col-6">
+            <div class="footer-title">Get Involved</div>
+            <ul class="footer-links">
+              <li><a href="impact.html"><i class="bi bi-chevron-right"></i>Our Impact</a></li>
+              <li><a href="admission.html"><i class="bi bi-chevron-right"></i>Admission</a></li>
+              <li><a href="get-involved.html"><i class="bi bi-chevron-right"></i>Volunteer</a></li>
+              <li><a href="donate.html"><i class="bi bi-chevron-right"></i>Donate</a></li>
+              <li><a href="csr.html"><i class="bi bi-chevron-right"></i>CSR Partners</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="footer-title">Contact Us</div>
+            <div class="footer-contact-item">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>Ummeed The Hope Special School, Mumbra, Thane, Maharashtra</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="bi bi-envelope-fill"></i>
+              <span>ummeedschool@theummeedfoundation.org</span>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6">
+            <div class="footer-title">UN SDGs We Support</div>
+            <div style="display:flex;flex-direction:column;gap:.6rem">
+              <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:rgba(255,255,255,.6)">
+                <span style="background:#e5243b;color:white;border-radius:6px;padding:2px 7px;font-weight:800;font-size:.72rem">SDG&nbsp;3</span>Good Health
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:rgba(255,255,255,.6)">
+                <span style="background:#c5192d;color:white;border-radius:6px;padding:2px 7px;font-weight:800;font-size:.72rem">SDG&nbsp;4</span>Quality Education
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:rgba(255,255,255,.6)">
+                <span style="background:#dd1367;color:white;border-radius:6px;padding:2px 7px;font-weight:800;font-size:.72rem">SDG&nbsp;10</span>Reduced Inequalities
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <p>© 2024 Ummeed The Hope Special School. An initiative of the Ummeed Foundation.</p>
+        <p>Designed with ❤️ for the children of Mumbra</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" aria-label="Back to Top"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/home-bootstrap.js"></script>
+  <script>
+    window.addEventListener('scroll', function() {
+      document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Simple script to uncheck radio buttons if custom amount is clicked
+    const customAmt = document.querySelector('input[type="number"]');
+    const radioBtns = document.querySelectorAll('.btn-check');
+    customAmt.addEventListener('focus', () => {
+      radioBtns.forEach(r => r.checked = false);
+    });
+  </script>
+</body>
+</html>

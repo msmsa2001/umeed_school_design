@@ -1,0 +1,490 @@
+/* 
+  SAMEED The Hope Special School
+  Global Stylesheet - Emotional, Donation-Focused NGO Version
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@500;600;700;800&display=swap');
+
+:root {
+  /* NGO Aesthetic Colors: Emotional, Hopeful, Supportive */
+  --primary: #4B2E83; /* Deep Purple - Emotion, Depth, Trust */
+  --primary-light: #F4EEFF;
+  --secondary: #2E6FCE; /* Blue - Calm, Stability, Hope */
+  --secondary-light: #E6F0FA;
+  --accent: #4CAF50; /* Green - Positive Action, Support, Growth */
+  
+  --gradient-main: linear-gradient(135deg, #4B2E83, #2E6FCE);
+  --gradient-accent: linear-gradient(135deg, #4CAF50, #2E6FCE);
+  
+  /* Neutral Colors */
+  --text-main: #333333; /* Softened black */
+  --text-muted: #6C757D;
+  --bg-color: #FDFDFE; /* Very light soft background */
+  --section-bg: #FFFFFF;
+  
+  /* UI Elements - Soft, Emotional */
+  --border-radius: 16px; /* Smoother, friendly corners */
+  --border-radius-lg: 24px;
+  --shadow-sm: 0 4px 15px rgba(75, 46, 131, 0.05);
+  --shadow-md: 0 10px 30px rgba(75, 46, 131, 0.08);
+  --shadow-hover: 0 15px 35px rgba(46, 111, 206, 0.15);
+  --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Base Styles */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif; /* Friendly, readable */
+  color: var(--text-main);
+  background-color: var(--bg-color);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif; /* Emotional, impactful sans-serif */
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.3;
+  margin-bottom: 0.5em;
+  letter-spacing: -0.5px;
+}
+
+a { text-decoration: none; color: inherit; transition: var(--transition); }
+ul { list-style: none; }
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================
+   Navbar & Logo (NGO Style)
+   ========================================= */
+.navbar {
+  position: fixed;
+  top: 0; width: 100%;
+  background: white;
+  z-index: 1000;
+  padding: 15px 0;
+  transition: var(--transition);
+  border-bottom: 3px solid transparent;
+  border-image: var(--gradient-main) 1;
+  box-shadow: 0 4px 20px rgba(75, 46, 131, 0.05);
+}
+
+.navbar.scrolled {
+  padding: 10px 0;
+  box-shadow: var(--shadow-sm);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+}
+
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+
+/* NGO Logo Styling */
+.logo-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.logo-main {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 2.2rem;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0px;
+  line-height: 1;
+}
+
+.logo-sub {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--secondary);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.nav-links .nav-list { display: flex; align-items: center; gap: 25px; }
+
+.nav-list li a {
+  font-weight: 600;
+  color: var(--text-main);
+  font-size: 1rem;
+  padding: 5px 0;
+  position: relative;
+}
+
+/* Simple underline hover for classic feel */
+.nav-list li a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gradient-main);
+  transition: var(--transition);
+}
+
+.nav-list li a:not(.btn-donate):hover::after, 
+.nav-list li a.active:not(.btn-donate)::after {
+  width: 100%;
+}
+.nav-list li a:hover {
+  color: var(--primary);
+}
+
+.mobile-menu-btn {
+  display: none; background: none; border: none; font-size: 1.5rem; color: var(--primary); cursor: pointer;
+}
+
+/* Buttons - Warm and Inviting */
+.btn-donate, .btn-primary, .btn-secondary {
+  display: inline-block;
+  border-radius: 50px; /* Pill shape is friendly */
+  font-weight: 700;
+  text-align: center;
+  transition: var(--transition);
+  cursor: pointer;
+  text-transform: none; /* Less corporate, more emotional */
+  letter-spacing: 0.3px;
+  font-size: 1.05rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-donate {
+  background: var(--gradient-main); 
+  color: white !important;
+  padding: 12px 28px;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+.btn-donate::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: all 0.6s ease;
+  z-index: -1;
+}
+.btn-donate:hover { 
+  transform: translateY(-3px); 
+  box-shadow: 0 12px 25px rgba(75, 46, 131, 0.35); 
+}
+.btn-donate:hover::before {
+  left: 100%;
+}
+.btn-donate::after { display: none; } /* Remove nav underline */
+
+.btn-primary {
+  background: var(--accent); color: white;
+  padding: 14px 35px;
+  border: none;
+}
+.btn-primary:hover { 
+  background: #43A047; 
+  transform: translateY(-3px); 
+  box-shadow: 0 12px 25px rgba(76, 175, 80, 0.35); 
+  color: white;
+}
+
+.btn-secondary {
+  background: white; color: var(--primary);
+  border: 2px solid var(--primary);
+  padding: 12px 33px;
+}
+.btn-secondary:hover { 
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* =========================================
+   Hero Section (Classic NGO Hero)
+   ========================================= */
+.hero-section {
+  padding: 180px 0 120px;
+  background: radial-gradient(circle at top right, var(--primary-light), var(--bg-color));
+  position: relative;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 600px;
+}
+
+.hero-label {
+  display: inline-block; padding: 6px 16px;
+  background: white; color: var(--primary);
+  border-radius: 30px; font-weight: 700; font-size: 0.9rem;
+  margin-bottom: 25px; 
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--accent);
+}
+
+.hero-title {
+  font-size: 3.8rem; margin-bottom: 25px;
+  line-height: 1.15;
+}
+.hero-title span {
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem; color: var(--text-main); margin-bottom: 40px; line-height: 1.7;
+  font-weight: 400;
+}
+
+.hero-buttons { display: flex; gap: 20px; flex-wrap: wrap; }
+
+.hero-image-wrapper {
+  flex: 1;
+  position: relative;
+}
+
+.heart-image-frame {
+  width: 100%;
+  max-width: 520px;
+  height: 520px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  background: url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center/cover;
+  transition: var(--transition);
+}
+.heart-image-frame:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.heart-image-frame::after {
+  content: ''; position: absolute; top:0; left:0; right:0; bottom:0;
+  background: linear-gradient(to top, rgba(75, 46, 131, 0.7), transparent 60%);
+}
+
+.hero-image-caption {
+  position: absolute; bottom: 30px; left: 30px; right: 30px;
+  color: white; z-index: 2;
+}
+.hero-image-caption h4 { color: white; margin-bottom: 8px; font-size: 1.4rem; }
+.hero-image-caption p { font-size: 1.05rem; opacity: 0.9; }
+
+/* =========================================
+   Impact Strip
+   ========================================= */
+.impact-strip {
+  background: var(--gradient-main);
+  color: white;
+  padding: 60px 0;
+  margin-top: -40px; /* Overlap hero slightly */
+  position: relative;
+  z-index: 10;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-hover);
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.impact-grid {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  text-align: center;
+  gap: 30px;
+}
+
+.impact-item h2 { color: white; font-size: 3.5rem; margin-bottom: 5px; font-weight: 800;}
+.impact-item .impact-plus { color: var(--accent); font-size: 3rem; font-weight: bold;}
+.impact-item p { font-size: 1.1rem; color: var(--secondary-light); font-weight: 600; text-transform: uppercase; letter-spacing: 1px;}
+
+/* =========================================
+   Our Mission / Story Section
+   ========================================= */
+.section-padding { padding: 100px 0; }
+.text-center { text-align: center; }
+.bg-light { background-color: var(--section-bg); }
+
+.story-section {
+  display: flex; gap: 70px; align-items: center;
+}
+.story-image {
+  flex: 1;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+.story-image img { width: 100%; display: block; }
+
+.story-content { flex: 1; }
+.section-title { font-size: 2.8rem; position: relative; padding-bottom: 20px; margin-bottom: 30px; }
+.section-title::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 80px; height: 4px; border-radius: 4px; background: var(--gradient-main);
+}
+.text-center .section-title::after { left: 50%; transform: translateX(-50%); }
+
+.story-content p { margin-bottom: 24px; font-size: 1.15rem; color: var(--text-muted); }
+.quote-box {
+  background: var(--primary-light);
+  border-left: 5px solid var(--primary);
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  padding: 25px 30px;
+  margin: 35px 0;
+  font-style: italic;
+  color: var(--primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   Focus Areas (Services)
+   ========================================= */
+.focus-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 60px;
+}
+
+.focus-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 45px 35px;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(75, 46, 131, 0.05);
+}
+
+.focus-card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+  background: var(--gradient-main);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+}
+
+.focus-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+.focus-card:hover::before { transform: scaleX(1); }
+
+.focus-icon-wrapper {
+  width: 90px; height: 90px; margin: 0 auto 30px;
+  background: var(--primary-light);
+  border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  font-size: 2.5rem; color: var(--primary);
+  transition: var(--transition);
+}
+
+.focus-card:hover .focus-icon-wrapper {
+  background: var(--gradient-main); color: white;
+  transform: scale(1.1);
+}
+
+.focus-card h3 { font-size: 1.6rem; margin-bottom: 18px; }
+.focus-card p { margin-bottom: 25px; color: var(--text-muted); font-size: 1.05rem; }
+
+.read-more {
+  color: var(--secondary); font-weight: 700; text-transform: uppercase; font-size: 0.95rem; letter-spacing: 0.5px;
+  display: inline-flex; align-items: center;
+}
+.read-more i { margin-left: 8px; transition: transform 0.3s; }
+.read-more:hover { color: var(--primary); }
+.read-more:hover i { transform: translateX(6px); }
+
+/* =========================================
+   Call To Action (Donate/Help)
+   ========================================= */
+.cta-banner {
+  background: url('https://images.unsplash.com/photo-1593113589914-07553f120f26?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover;
+  position: relative;
+  padding: 120px 0;
+  color: white;
+  text-align: center;
+  margin-top: 50px;
+}
+.cta-banner::before {
+  content: ''; position: absolute; top:0; left:0; right:0; bottom:0;
+  background: linear-gradient(135deg, rgba(75, 46, 131, 0.85), rgba(46, 111, 206, 0.85)); /* Emotional gradient overlay */
+}
+.cta-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+.cta-content h2 { color: white; font-size: 3.5rem; margin-bottom: 25px; }
+.cta-content p { font-size: 1.3rem; margin-bottom: 40px; font-weight: 400; opacity: 0.95; }
+.cta-content .btn-primary { 
+  background: var(--accent); 
+  font-size: 1.2rem; padding: 16px 45px;
+  box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+}
+.cta-content .btn-primary:hover {
+  transform: scale(1.05) translateY(-3px);
+  background: #388E3C;
+}
+
+/* =========================================
+   Footer (NGO Style)
+   ========================================= */
+.footer { background: #2A1B4A; color: #D1C4E9; padding: 80px 0 25px; } /* Deep purple footer */
+.footer h4 { color: white; margin-bottom: 25px; font-family: 'Poppins', sans-serif; text-transform: uppercase; letter-spacing: 1.5px; font-size: 1.1rem; border-bottom: 2px solid rgba(255,255,255,0.1); display: block; padding-bottom: 15px;}
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; margin-bottom: 60px; }
+.social-icons a { display: inline-flex; width: 40px; height: 40px; background: rgba(255,255,255,0.08); color: white; border-radius: 50%; justify-content: center; align-items: center; margin-right: 12px; transition: var(--transition); font-size: 1.1rem; }
+.social-icons a:hover { background: var(--gradient-main); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+.footer ul li { margin-bottom: 15px; }
+.footer ul li a { position: relative; padding-left: 20px; transition: var(--transition); }
+.footer ul li a::before { content: '\f105'; font-family: 'Font Awesome 5 Free'; font-weight: 900; position: absolute; left: 0; color: var(--secondary); transition: var(--transition); }
+.footer ul li a:hover { color: white; padding-left: 25px; }
+.footer ul li a:hover::before { color: var(--accent); }
+.footer-contact p { margin-bottom: 20px; display: flex; align-items: flex-start; gap: 15px; font-size: 1.05rem; }
+.footer-contact i { color: var(--accent); margin-top: 5px; font-size: 1.2rem; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 25px; text-align: center; font-size: 0.95rem; opacity: 0.8; }
+
+/* =========================================
+   Responsive Media Queries
+   ========================================= */
+@media (max-width: 992px) {
+  .hero-container, .story-section { flex-direction: column; text-align: center; }
+  .hero-content, .story-image { max-width: 100%; }
+  .section-title::after { left: 50%; transform: translateX(-50%); }
+  .hero-buttons { justify-content: center; }
+  .impact-strip { border-radius: 0; max-width: 100%; }
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-btn { display: block; }
+  .nav-links {
+    position: absolute; top: 100%; left: 0; width: 100%;
+    background: white; box-shadow: var(--shadow-md); padding: 25px;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transition: clip-path 0.4s ease-in-out;
+  }
+  .nav-links.active { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); border-top: 3px solid var(--primary);}
+  .nav-list { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .nav-list li a::after { display: none; }
+  .nav-list li a:hover, .nav-list li a.active { color: var(--primary); }
+  .hero-title { font-size: 2.8rem; }
+  .impact-grid { flex-direction: column; gap: 40px; }
+  .focus-grid { grid-template-columns: 1fr; }
+  .section-padding { padding: 60px 0; }
+  .cta-content h2 { font-size: 2.5rem; }
+}
